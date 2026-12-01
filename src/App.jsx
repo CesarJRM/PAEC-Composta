@@ -1,121 +1,144 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const PAGINAS = [
+  { id: 'p1', icono: '🌱', nombre: 'Tipos de composta' },
+  { id: 'p2', icono: '🪱', nombre: 'Técnicas' },
+  { id: 'p3', icono: '🌍', nombre: 'Beneficios' },
+]
 
+const NECESITA = [
+  'Recipiente o espacio con ventilación',
+  'Residuos verdes: frutas, verduras, café y pasto',
+  'Residuos secos: hojas, ramas y cartón sin plástico',
+  'Agua y aire',
+  'Una pala o herramienta',
+]
+
+const NO_COMPOSTAR = [
+  ['🥩', 'Carne, pescado y huesos'],
+  ['🧀', 'Lácteos'],
+  ['🛢️', 'Aceites y grasas'],
+  ['🐾', 'Excremento de mascotas'],
+  ['🥤', 'Plásticos, vidrio y metales'],
+]
+
+const BENEFICIOS = [
+  ['🪴', 'Aporta materia orgánica al suelo'],
+  ['🗑️', 'Reduce la basura'],
+  ['💧', 'Conserva la humedad'],
+  ['🌿', 'Favorece el crecimiento de las plantas'],
+]
+
+function Inicio({ irA }) {
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+      <section className="rotulo">
+        <p className="rotulo-sup">Campus Verde · Proyecto PAEC 2026</p>
+        <h2>La Composta</h2>
+        <p className="lema">¡Transforma tus residuos en vida!</p>
+      </section>
+
+      <div className="rejilla">
+        <article className="tarjeta crema">
+          <h3 className="cinta">¿Qué es la composta?</h3>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Es un proceso natural en el que los residuos orgánicos se
+            descomponen con ayuda de microorganismos, como bacterias y hongos,
+            para convertirse en un abono rico en nutrientes.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <div className="ciclo" aria-hidden="true">
+            <span>🍎</span><i>→</i><span>🦠</span><i>→</i><span>🌱</span>
+          </div>
+        </article>
 
-      <div className="ticks"></div>
+        <article className="tarjeta crema">
+          <h3 className="cinta">¿Qué se necesita?</h3>
+          <ul className="palomas">
+            {NECESITA.map((t) => (
+              <li key={t}><b>✓</b>{t}</li>
+            ))}
+          </ul>
+        </article>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
+        <article className="tarjeta rosa">
+          <h3 className="cinta roja">¿Qué no se puede compostar?</h3>
+          <ul className="palomas">
+            {NO_COMPOSTAR.map(([e, t]) => (
+              <li key={t}><b className="x">✕</b>{e} {t}</li>
+            ))}
           </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
+        </article>
+
+        <article className="tarjeta crema">
+          <h3 className="cinta">Beneficios</h3>
+          <ul className="palomas">
+            {BENEFICIOS.map(([e, t]) => (
+              <li key={t}><b>{e}</b>{t}</li>
+            ))}
           </ul>
+        </article>
+      </div>
+
+      <section className="explora">
+        <h3 className="cinta">Explora el proyecto</h3>
+        <div className="atajos">
+          {PAGINAS.map((p) => (
+            <button key={p.id} onClick={() => irA(p.id)}>
+              <span>{p.icono}</span>{p.nombre}
+            </button>
+          ))}
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
     </>
+  )
+}
+
+function App() {
+  const [pagina, setPagina] = useState('inicio')
+  const actual = PAGINAS.find((p) => p.id === pagina)
+
+  return (
+    <div className="app">
+      <header className="encabezado">
+        <div className="rama" aria-hidden="true">🍃</div>
+        <h1>{actual ? actual.nombre : 'Inicio'}</h1>
+      </header>
+
+      <div className="cuerpo">
+        <nav className="menu" aria-label="Páginas">
+          <button
+            className={pagina === 'inicio' ? 'activo' : ''}
+            onClick={() => setPagina('inicio')}
+          >
+            <span>🏡</span>Inicio
+          </button>
+          {PAGINAS.map((p) => (
+            <button
+              key={p.id}
+              className={pagina === p.id ? 'activo' : ''}
+              onClick={() => setPagina(p.id)}
+            >
+              <span>{p.icono}</span>{p.nombre}
+            </button>
+          ))}
+        </nav>
+
+        <main className="principal">
+          {pagina === 'inicio' ? (
+            <Inicio irA={setPagina} />
+          ) : (
+            <section className="tarjeta crema vacia">
+              <h3 className="cinta">{actual.nombre}</h3>
+              <p>Aquí irá el contenido de esta página. 🚧</p>
+            </section>
+          )}
+          <footer className="pie">
+            Cuida el planeta con composta 🌎 · Alumno: Juan Ivan Arriaga Romero
+          </footer>
+        </main>
+      </div>
+    </div>
   )
 }
 
