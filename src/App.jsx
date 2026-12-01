@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import {Routes, Route} from 'react-router'
 import { PAGINAS } from './data/paginas'
 import Encabezado from './components/Encabezado'
 import Menu from './components/Menu'
@@ -9,6 +10,7 @@ import ComoSeElabora from './pages/ComoSeElabora'
 import Beneficios from './pages/Beneficios'
 import './App.css'
 import './pages/paginas.css'
+
 
 // Cada id de data/paginas.js apunta a su componente
 const VISTAS = {
