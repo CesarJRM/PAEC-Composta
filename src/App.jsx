@@ -134,7 +134,7 @@ function App() {
             </section>
           )}
           <footer className="pie">
-            Cuida el planeta con composta 🌎 · Alumno: Juan Ivan Arriaga Romero
+            Cuida el planeta con composta 🌎
           </footer>
         </main>
       </div>
