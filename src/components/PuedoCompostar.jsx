@@ -4,11 +4,11 @@ const ITEMS = [
   { e: '🍌', n: 'Cáscara de plátano', ok: true, por: 'Es materia verde: aporta humedad y nutrientes.' },
   { e: '🥩', n: 'Carne y huesos', ok: false, por: 'Se pudren con mal olor y atraen plagas.' },
   { e: '🍂', n: 'Hojas secas', ok: true, por: 'Son materia café: dan estructura y aire.' },
-  { e: '🧀', n: 'Queso y lácteos', ok: false, por: 'Generan olores fuertes y atraen fauna nociva.' },
+   { e: '🛢️', n: 'Aceite de cocina', ok: false, por: 'Las grasas tapan los poros y frenan la descomposición.' },
   { e: '☕', n: 'Café molido usado', ok: true, por: 'Es materia verde rica en nitrógeno.' },
   { e: '🛍️', n: 'Bolsa de plástico', ok: false, por: 'El plástico no se descompone y contamina la composta.' },
-  { e: '📦', n: 'Cartón sin plástico ni tinta', ok: true, por: 'Aporta carbono; conviene romperlo en trozos.' },
-  { e: '🛢️', n: 'Aceite de cocina', ok: false, por: 'Las grasas tapan los poros y frenan la descomposición.' },
+  { e: '📦', n: 'Cartón sin plástico ni tinta', ok: true, por: 'Aporta carbono; conviene romperlo en trozos.' ),
+   { e: '🧀', n: 'Queso y lácteos', ok: false, por: 'Generan olores fuertes y atraen fauna nociva.' },
 ]
 
 export default function PuedoCompostar() {
