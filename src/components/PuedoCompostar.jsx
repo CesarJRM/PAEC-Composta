@@ -11,7 +11,7 @@ const ITEMS = [
   { e: '🛢️', n: 'Aceite de cocina', ok: false, por: 'Las grasas tapan los poros y frenan la descomposición.' },
 ]
 
-// Función para mezclar el arreglo de forma aleatoria (Fisher-Yates)
+// Función para mezclar el arreglo de forma aleatoria
 function mezclar(lista) {
   const copia = [...lista]
   for (let i = copia.length - 1; i > 0; i--) {
